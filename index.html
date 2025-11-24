@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Joveo · SpendRoute (Concept)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <div class="brand-pill">
+          <span class="brand-icon">◎</span>
+        </div>
+        <div class="brand-copy">
+          <h1>Joveo · SpendRoute</h1>
+          <p>Concept tool: AI-style budget &amp; market intelligence for recruitment advertising</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-tab active" data-tab="overview">Overview</button>
+        <button class="nav-tab" data-tab="smart">Smart Spend</button>
+        <button class="nav-tab" data-tab="markets">Markets</button>
+        <button class="nav-tab" data-tab="revenue">Revenue Impact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Overview -->
+    <section id="tab-overview" class="tab-section">
+      <header class="section-header">
+        <h2>SpendRoute: where should we spend, and where should we expand?</h2>
+        <p>A lightweight, AI-native concept to show how Joveo could turn fragmented hiring signals into actionable, revenue-driving decisions.</p>
+      </header>
+      <div class="overview-grid">
+        <article class="card">
+          <h3>What this concept does</h3>
+          <ul class="bullets">
+            <li>Transforms a single job brief into a proposed <strong>media plan</strong> with CPC, CPA and channel mix.</li>
+            <li>Highlights alternative <strong>markets</strong> where hiring could be cheaper, faster or higher quality.</li>
+            <li>Simulates <strong>revenue impact</strong> for Joveo if clients follow smarter spend &amp; expansion decisions.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Why it matters for Joveo</h3>
+          <ul class="bullets">
+            <li>Makes Joveo the <strong>&ldquo;where and how to hire&rdquo; brain</strong>, not just an activation layer.</li>
+            <li>Supports new AI-led SKUs: premium planning, market intelligence, &amp; SpendRoute-assisted campaigns.</li>
+            <li>Clear line of sight to <strong>higher routed spend</strong>, <strong>better retention</strong>, and <strong>new subscription revenue</strong>.</li>
+          </ul>
+        </article>
+        <article class="card callout">
+          <h3>How to use this prototype</h3>
+          <ol class="bullets">
+            <li>Go to <strong>Smart Spend</strong> · enter a job and budget → see a draft plan.</li>
+            <li>Open <strong>Markets</strong> · compare &ldquo;where else&rdquo; to hire for the same role.</li>
+            <li>Check <strong>Revenue Impact</strong> · see how this could translate into Joveo revenue.</li>
+          </ol>
+          <p class="microcopy">All data is illustrative; the goal is to show how I think about 0→1 initiatives, not claim real-market accuracy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Smart Spend -->
+    <section id="tab-smart" class="tab-section hidden">
+      <header class="section-header">
+        <h2>Smart Spend · Campaign Plan Builder</h2>
+        <p>Start with a simple job brief. Get back a structured, explainable media plan: CPC, CPA, and channel mix.</p>
+      </header>
+      <div class="split-layout">
+        <section class="panel panel-input" aria-label="Job brief">
+          <div class="pill-heading">
+            <span>Job brief</span>
+            <span class="pill-sub">These few fields are enough to draft a directional media plan.</span>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="job-title">Job title</label>
+            <input id="job-title" type="text" placeholder="e.g. Senior Data Engineer" />
+          </div>
+          <div class="control-row">
+            <div class="control-block">
+              <label class="field-label" for="job-location">Primary location</label>
+              <select id="job-location">
+                <option value="US">United States</option>
+                <option value="IN">India</option>
+                <option value="UK">United Kingdom</option>
+                <option value="DE">Germany</option>
+                <option value="BR">Brazil</option>
+              </select>
+            </div>
+            <div class="control-block">
+              <label class="field-label" for="job-industry">Industry</label>
+              <select id="job-industry">
+                <option value="tech">Tech / SaaS</option>
+                <option value="retail">Retail / E-commerce</option>
+                <option value="logistics">Logistics / Operations</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="finance">Finance</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-block">
+              <label class="field-label" for="job-seniority">Seniority</label>
+              <select id="job-seniority">
+                <option value="entry">Entry / Junior</option>
+                <option value="mid" selected>Mid</option>
+                <option value="senior">Senior / Lead</option>
+                <option value="exec">Director+</option>
+              </select>
+            </div>
+            <div class="control-block">
+              <label class="field-label" for="job-urgency">Hiring urgency</label>
+              <select id="job-urgency">
+                <option value="flex">Flexible (60–90 days)</option>
+                <option value="normal" selected>Standard (30–45 days)</option>
+                <option value="rush">Critical (≤ 30 days)</option>
+              </select>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-block">
+              <label class="field-label" for="job-target-hires">Target hires</label>
+              <input id="job-target-hires" type="number" min="1" max="999" value="5" />
+            </div>
+            <div class="control-block">
+              <label class="field-label" for="job-budget">Total budget (media)</label>
+              <input id="job-budget" type="number" min="100" step="100" value="5000" />
+            </div>
+          </div>
+          <button id="btn-generate-plan" class="primary-btn">Generate smart spend plan</button>
+          <p class="microcopy">In a real Joveo build, these inputs would connect into live auction data, talent supply, and historic campaign performance.</p>
+        </section>
+
+        <section class="panel panel-output" aria-label="Recommended plan">
+          <div class="pill-heading pill-heading-alt">
+            <span>Plan &amp; KPIs</span>
+            <span class="pill-sub">This area updates dynamically based on the job inputs.</span>
+          </div>
+          <div class="plan-summary">
+            <h3>Plan summary</h3>
+            <p id="plan-headline" class="plan-headline">Fill 5 roles in ~30–45 days with a balanced CPC/CPA profile.</p>
+            <div class="kpi-row">
+              <div class="kpi-card">
+                <p class="kpi-label">Suggested CPC range</p>
+                <p class="kpi-value" id="kpi-cpc">—</p>
+                <p class="kpi-note" id="kpi-cpc-note">Based on role, market, and urgency.</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Expected CPA per hire</p>
+                <p class="kpi-value" id="kpi-cpa">—</p>
+                <p class="kpi-note" id="kpi-cpa-note">Assuming healthy funnel and creative.</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Projected qualified applies</p>
+                <p class="kpi-value" id="kpi-applies">—</p>
+                <p class="kpi-note" id="kpi-applies-note">Enough volume to de-risk your targets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="channels">
+            <h3>Channel mix suggestion</h3>
+            <div id="channel-grid" class="channel-grid"></div>
+          </div>
+
+          <div class="insights">
+            <h3>SpendRoute insights</h3>
+            <ul id="insights-list" class="bullets"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Markets -->
+    <section id="tab-markets" class="tab-section hidden">
+      <header class="section-header">
+        <h2>Markets · &ldquo;Where else could we be hiring this role?&rdquo;</h2>
+        <p>Compare cost, talent availability, and time-to-fill across alternative markets for the same brief.</p>
+      </header>
+      <div class="split-layout">
+        <section class="panel panel-input" aria-label="Market filters">
+          <div class="pill-heading">
+            <span>Market comparison</span>
+            <span class="pill-sub">Use this to test &ldquo;what if we hired this role elsewhere?&rdquo; hypotheses.</span>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="market-role">Role archetype</label>
+            <select id="market-role">
+              <option value="engineer">Software / Data Engineer</option>
+              <option value="sales">Account Executive / Sales</option>
+              <option value="support">Customer Support</option>
+              <option value="ops">Operations / Logistics</option>
+              <option value="health">Healthcare professional</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="market-origin">Current hiring market</label>
+            <select id="market-origin">
+              <option value="US">US</option>
+              <option value="UK">UK</option>
+              <option value="IN">India</option>
+              <option value="DE">Germany</option>
+              <option value="BR">Brazil</option>
+            </select>
+          </div>
+          <div class="control-block">
+            <label class="field-label">Optimization goal</label>
+            <div class="chip-row" id="market-goal-row">
+              <button class="chip-toggle active" data-goal="cost">Lower cost per hire</button>
+              <button class="chip-toggle" data-goal="speed">Faster time to fill</button>
+              <button class="chip-toggle" data-goal="quality">Higher candidate quality</button>
+            </div>
+          </div>
+          <p class="microcopy">This is how I imagine Joveo could guide TA leaders on expansion bets, backed by live data instead of intuition.</p>
+        </section>
+
+        <section class="panel panel-output" aria-label="Market recommendations">
+          <div class="pill-heading pill-heading-alt">
+            <span>Top alternative markets</span>
+            <span class="pill-sub">Highest scoring markets for your current goal and origin.</span>
+          </div>
+          <div class="market-cards" id="market-cards"></div>
+          <div class="market-table-wrapper">
+            <h3>Comparison snapshot</h3>
+            <div class="market-table">
+              <div class="table-header">
+                <span>Market</span>
+                <span>Relative cost</span>
+                <span>Talent availability</span>
+                <span>Time to fill</span>
+              </div>
+              <div id="market-table-rows"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Revenue impact -->
+    <section id="tab-revenue" class="tab-section hidden">
+      <header class="section-header">
+        <h2>Revenue Impact · What could this mean for Joveo?</h2>
+        <p>Simple, directional math to frame SpendRoute as a real business line, not a side feature.</p>
+      </header>
+      <div class="split-layout">
+        <section class="panel panel-input" aria-label="Revenue assumptions">
+          <div class="pill-heading">
+            <span>Assumptions</span>
+            <span class="pill-sub">Tweak these to test scenarios for an AI-led planning SKU.</span>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="rev-accounts">Enterprise accounts using SpendRoute</label>
+            <input id="rev-accounts" type="range" min="10" max="200" step="10" value="40" />
+            <p class="slider-label"><span id="rev-accounts-label"></span> accounts</p>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="rev-monthly-spend">Avg monthly media spend per account routed via Joveo</label>
+            <input id="rev-monthly-spend" type="range" min="20000" max="200000" step="10000" value="60000" />
+            <p class="slider-label">₹<span id="rev-monthly-spend-label"></span> per month</p>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="rev-spend-lift">Avg spend lift due to smarter planning</label>
+            <input id="rev-spend-lift" type="range" min="5" max="40" step="5" value="15" />
+            <p class="slider-label"><span id="rev-spend-lift-label"></span>% more routed via Joveo</p>
+          </div>
+          <div class="control-block">
+            <label class="field-label" for="rev-fee-rate">Effective Joveo fee / margin on incremental spend</label>
+            <input id="rev-fee-rate" type="range" min="5" max="30" step="1" value="18" />
+            <p class="slider-label"><span id="rev-fee-rate-label"></span>% fee / margin</p>
+          </div>
+        </section>
+
+        <section class="panel panel-output" aria-label="Revenue outputs">
+          <div class="pill-heading pill-heading-alt">
+            <span>Modeled impact</span>
+            <span class="pill-sub">Use this framing in a CEO / investor narrative.</span>
+          </div>
+          <div class="rev-grid">
+            <article class="rev-card">
+              <h3>Baseline monthly revenue</h3>
+              <p class="rev-value" id="rev-baseline">—</p>
+              <p class="rev-note">From existing media routed via Joveo for these accounts.</p>
+            </article>
+            <article class="rev-card">
+              <h3>With SpendRoute uplift</h3>
+              <p class="rev-value" id="rev-with">—</p>
+              <p class="rev-note">Assuming planning directly nudges budgets &amp; improves confidence.</p>
+            </article>
+            <article class="rev-card highlight">
+              <h3>Incremental annualized upside</h3>
+              <p class="rev-value" id="rev-upside">—</p>
+              <p class="rev-note" id="rev-upside-note">Frame this as a new AI-led revenue stream, tied to concrete behaviour change.</p>
+            </article>
+          </div>
+          <div id="rev-detail" class="rev-detail"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Concept product created to demonstrate 0→1 thinking for Joveo&apos;s Director, Global Initiatives role. All numbers are illustrative only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
